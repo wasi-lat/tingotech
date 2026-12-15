@@ -1,0 +1,5 @@
+# Sitio estático: se publica public/ tal cual.
+# El comando reemplaza al build antiguo que pueda seguir configurado en el panel de Netlify.
+[build]
+  publish = "public"
+  command = "echo 'Sitio estatico, sin build'"
