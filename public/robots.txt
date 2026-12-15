@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tingotech.net/sitemap.xml
