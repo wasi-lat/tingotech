@@ -8,6 +8,8 @@ Landing de TingoTech en HTML, CSS y JavaScript, sin build ni dependencias que in
 
 Abre http://localhost:3000. Hace falta un servidor: con doble clic en `index.html` no cargan los estilos ni los scripts.
 
+La versión de Node del proyecto es la 24, registrada en `.nvmrc` (`nvm use`). El sitio no la necesita para funcionar; aplica a Netlify y a las herramientas que se añadan.
+
 ## Estructura
 
 - `public/index.html`: contenido de la página
