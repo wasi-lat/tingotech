@@ -1,361 +1,689 @@
 <!doctype html>
 <html lang="es">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>TingoTech | Servicio técnico y venta de laptops en Tingo María y Huánuco</title>
-<meta name="description" content="Servicio técnico de laptops y PCs en Tingo María y Huánuco: venta de equipos, mantenimiento preventivo y correctivo, licencias de software y asesoría técnica.">
-<meta name="theme-color" content="#07111F">
-<link rel="canonical" href="https://tingotech.net/">
-<link rel="icon" type="image/png" href="/img/laptop.png" sizes="32x32">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="TingoTech">
-<meta property="og:locale" content="es_PE">
-<meta property="og:url" content="https://tingotech.net/">
-<meta property="og:title" content="TingoTech | Servicio técnico y venta de laptops en Tingo María y Huánuco">
-<meta property="og:description" content="Servicio técnico de laptops y PCs en Tingo María y Huánuco: venta de equipos, mantenimiento preventivo y correctivo, licencias de software y asesoría técnica.">
-<meta property="og:image" content="https://tingotech.net/img/logo_2020.png">
-<meta name="twitter:card" content="summary">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;600;700&display=swap">
-<link rel="stylesheet" href="/css/styles.css">
-<!-- laptop 3D: el importmap debe ir antes que cualquier módulo -->
-<script type="importmap">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>TingoTech | Servicio técnico y venta de laptops en Tingo María y Huánuco</title>
+  <meta name="description"
+    content="Servicio técnico de laptops y PCs en Tingo María y Huánuco: venta de equipos, mantenimiento preventivo y correctivo, licencias de software y asesoría técnica.">
+  <meta name="theme-color" content="#07111F">
+  <link rel="canonical" href="https://tingotech.net/">
+  <link rel="icon" type="image/png" href="/img/laptop.png" sizes="32x32">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TingoTech">
+  <meta property="og:locale" content="es_PE">
+  <meta property="og:url" content="https://tingotech.net/">
+  <meta property="og:title" content="TingoTech | Servicio técnico y venta de laptops en Tingo María y Huánuco">
+  <meta property="og:description"
+    content="Servicio técnico de laptops y PCs en Tingo María y Huánuco: venta de equipos, mantenimiento preventivo y correctivo, licencias de software y asesoría técnica.">
+  <meta property="og:image" content="https://tingotech.net/img/logo_2020.png">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/css/styles.css">
+  <!-- laptop 3D: el importmap debe ir antes que cualquier módulo -->
+  <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
 </script>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js">
-<link rel="modulepreload" href="/js/laptop3d/assets.js">
-<link rel="modulepreload" href="/js/laptop3d/background.js">
-<link rel="modulepreload" href="/js/laptop3d/board.js">
-<link rel="modulepreload" href="/js/laptop3d/camera.js">
-<link rel="modulepreload" href="/js/laptop3d/chassis.js">
-<link rel="modulepreload" href="/js/laptop3d/helpers.js">
-<link rel="modulepreload" href="/js/laptop3d/main.js">
-<link rel="modulepreload" href="/js/laptop3d/materials.js">
-<link rel="modulepreload" href="/js/laptop3d/parts.js">
-<link rel="modulepreload" href="/js/laptop3d/scan.js">
-<link rel="modulepreload" href="/js/laptop3d/scene.js">
-<link rel="modulepreload" href="/js/laptop3d/screen.js">
-<link rel="modulepreload" href="/js/laptop3d/ui.js">
-<link rel="modulepreload" href="/js/laptop3d/utils.js">
-<link rel="modulepreload" href="/js/laptop3d/view.js">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js">
+  <link rel="modulepreload" href="/js/laptop3d/assets.js">
+  <link rel="modulepreload" href="/js/laptop3d/background.js">
+  <link rel="modulepreload" href="/js/laptop3d/board.js">
+  <link rel="modulepreload" href="/js/laptop3d/camera.js">
+  <link rel="modulepreload" href="/js/laptop3d/chassis.js">
+  <link rel="modulepreload" href="/js/laptop3d/helpers.js">
+  <link rel="modulepreload" href="/js/laptop3d/main.js">
+  <link rel="modulepreload" href="/js/laptop3d/materials.js">
+  <link rel="modulepreload" href="/js/laptop3d/parts.js">
+  <link rel="modulepreload" href="/js/laptop3d/scan.js">
+  <link rel="modulepreload" href="/js/laptop3d/scene.js">
+  <link rel="modulepreload" href="/js/laptop3d/screen.js">
+  <link rel="modulepreload" href="/js/laptop3d/ui.js">
+  <link rel="modulepreload" href="/js/laptop3d/utils.js">
+  <link rel="modulepreload" href="/js/laptop3d/view.js">
 </head>
+
 <body>
-<!-- Íconos: se usan con <svg class="icon" aria-hidden="true"><use href="#i-nombre"/></svg> -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-whatsapp" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Zm-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88Zm8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41Z"/></symbol>
-  <symbol id="i-ubicacion" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></symbol>
-  <symbol id="i-anterior" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M15.75 19.5 8.25 12l7.5-7.5"/></symbol>
-  <symbol id="i-siguiente" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m8.25 4.5 7.5 7.5-7.5 7.5"/></symbol>
-  <symbol id="i-maletin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 0 0 .75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 0 0-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0 1 12 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 0 1-.673-.38m0 0A2.18 2.18 0 0 1 3 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 0 1 3.413-.387m7.5 0V5.25A2.25 2.25 0 0 0 13.5 3h-3a2.25 2.25 0 0 0-2.25 2.25v.894m7.5 0a48.667 48.667 0 0 0-7.5 0"/></symbol>
-  <symbol id="i-laptop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.75A1.5 1.5 0 0 1 6 5.25h12a1.5 1.5 0 0 1 1.5 1.5v8.25h-15V6.75Z"/><path d="M2.25 15h19.5l-.9 2.25a1.5 1.5 0 0 1-1.39.94H4.54a1.5 1.5 0 0 1-1.39-.94L2.25 15Z"/></symbol>
-  <symbol id="i-escudo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12.75 11.25 15 15 9.75"/><path d="M12 2.71a11.96 11.96 0 0 1-8.62 3.04A12.02 12.02 0 0 0 3 9c0 5.59 3.82 10.29 9 11.62 5.18-1.33 9-6.03 9-11.62 0-1.31-.21-2.57-.6-3.75h-.15c-3.2 0-6.1-1.25-8.25-3.29Z"/></symbol>
-  <symbol id="i-soporte" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 13.5V12a8.25 8.25 0 0 1 16.5 0v1.5"/><path d="M3.75 13.5a1.5 1.5 0 0 1 1.5-1.5h.75a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-.75a1.5 1.5 0 0 1-1.5-1.5v-3ZM20.25 13.5a1.5 1.5 0 0 0-1.5-1.5H18a1.5 1.5 0 0 0-1.5 1.5v3A1.5 1.5 0 0 0 18 18h.75a1.5 1.5 0 0 0 1.5-1.5v-3Z"/><path d="M18.375 18c0 1.66-2.35 3-6.375 3"/></symbol>
-  <symbol id="i-barras" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"/></symbol>
-  <symbol id="i-equipo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 18.72a9.09 9.09 0 0 0 3.74-.48 3 3 0 0 0-4.68-2.72m.94 3.2v.03c0 .22-.01.45-.04.67A11.94 11.94 0 0 1 12 21c-2.17 0-4.2-.58-5.96-1.58a6.06 6.06 0 0 1-.04-.7m12 0a5.97 5.97 0 0 0-.94-3.2m0 0A5.99 5.99 0 0 0 12 12.75a5.99 5.99 0 0 0-5.06 2.77m0 0a3 3 0 0 0-4.68 2.72 8.99 8.99 0 0 0 3.74.48m.94-3.2a5.97 5.97 0 0 0-.94 3.2M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/></symbol>
-  <symbol id="i-casa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></symbol>
-  <symbol id="i-edificio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Z"/></symbol>
-  <symbol id="i-reloj" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></symbol>
-  <symbol id="i-telefono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"/></symbol>
-  <symbol id="i-correo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/></symbol>
-  <symbol id="i-facebook" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.87.25-1.46 1.5-1.46h1.6V4.46A21 21 0 0 0 14.27 4.3c-2.32 0-3.9 1.41-3.9 4v2.2H7.75v3h2.62V21h3.13Z"/></symbol>
-  <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.75"/><circle cx="17.1" cy="6.9" r=".6" fill="currentColor"/></symbol>
-</svg>
+  <!-- Íconos: se usan con <svg class="icon" aria-hidden="true"><use href="#i-nombre"/></svg> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-whatsapp" viewBox="0 0 24 24" fill="currentColor">
+      <path
+        d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Zm-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88Zm8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41Z" />
+    </symbol>
+    <symbol id="i-ubicacion" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+      <path d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+    </symbol>
+    <symbol id="i-anterior" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path d="M15.75 19.5 8.25 12l7.5-7.5" />
+    </symbol>
+    <symbol id="i-siguiente" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+    </symbol>
+    <symbol id="i-maletin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path
+        d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 0 0 .75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 0 0-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0 1 12 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 0 1-.673-.38m0 0A2.18 2.18 0 0 1 3 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 0 1 3.413-.387m7.5 0V5.25A2.25 2.25 0 0 0 13.5 3h-3a2.25 2.25 0 0 0-2.25 2.25v.894m7.5 0a48.667 48.667 0 0 0-7.5 0" />
+    </symbol>
+    <symbol id="i-laptop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path d="M4.5 6.75A1.5 1.5 0 0 1 6 5.25h12a1.5 1.5 0 0 1 1.5 1.5v8.25h-15V6.75Z" />
+      <path d="M2.25 15h19.5l-.9 2.25a1.5 1.5 0 0 1-1.39.94H4.54a1.5 1.5 0 0 1-1.39-.94L2.25 15Z" />
+    </symbol>
+    <symbol id="i-escudo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path d="M9 12.75 11.25 15 15 9.75" />
+      <path
+        d="M12 2.71a11.96 11.96 0 0 1-8.62 3.04A12.02 12.02 0 0 0 3 9c0 5.59 3.82 10.29 9 11.62 5.18-1.33 9-6.03 9-11.62 0-1.31-.21-2.57-.6-3.75h-.15c-3.2 0-6.1-1.25-8.25-3.29Z" />
+    </symbol>
+    <symbol id="i-soporte" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path d="M3.75 13.5V12a8.25 8.25 0 0 1 16.5 0v1.5" />
+      <path
+        d="M3.75 13.5a1.5 1.5 0 0 1 1.5-1.5h.75a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-.75a1.5 1.5 0 0 1-1.5-1.5v-3ZM20.25 13.5a1.5 1.5 0 0 0-1.5-1.5H18a1.5 1.5 0 0 0-1.5 1.5v3A1.5 1.5 0 0 0 18 18h.75a1.5 1.5 0 0 0 1.5-1.5v-3Z" />
+      <path d="M18.375 18c0 1.66-2.35 3-6.375 3" />
+    </symbol>
+    <symbol id="i-barras" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path
+        d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" />
+    </symbol>
+    <symbol id="i-equipo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path
+        d="M18 18.72a9.09 9.09 0 0 0 3.74-.48 3 3 0 0 0-4.68-2.72m.94 3.2v.03c0 .22-.01.45-.04.67A11.94 11.94 0 0 1 12 21c-2.17 0-4.2-.58-5.96-1.58a6.06 6.06 0 0 1-.04-.7m12 0a5.97 5.97 0 0 0-.94-3.2m0 0A5.99 5.99 0 0 0 12 12.75a5.99 5.99 0 0 0-5.06 2.77m0 0a3 3 0 0 0-4.68 2.72 8.99 8.99 0 0 0 3.74.48m.94-3.2a5.97 5.97 0 0 0-.94 3.2M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z" />
+    </symbol>
+    <symbol id="i-casa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path
+        d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+    </symbol>
+    <symbol id="i-edificio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path
+        d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Z" />
+    </symbol>
+    <symbol id="i-reloj" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+    </symbol>
+    <symbol id="i-telefono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path
+        d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
+    </symbol>
+    <symbol id="i-correo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path
+        d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
+    </symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24" fill="currentColor">
+      <path
+        d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.87.25-1.46 1.5-1.46h1.6V4.46A21 21 0 0 0 14.27 4.3c-2.32 0-3.9 1.41-3.9 4v2.2H7.75v3h2.62V21h3.13Z" />
+    </symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+      stroke-linejoin="round" stroke-width="1.75">
+      <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+      <circle cx="12" cy="12" r="3.75" />
+      <circle cx="17.1" cy="6.9" r=".6" fill="currentColor" />
+    </symbol>
+  </svg>
 
-<header class="site-header">
-  <div class="bar">
-    <a class="logo" href="#inicio" aria-label="TingoTech, soluciones informáticas: inicio"><img class="logo-svg" src="/img/logo.svg" width="547" height="165" alt=""></a>
-    <nav class="nav" aria-label="Principal">
-      <span class="nav-spot" aria-hidden="true"></span><span class="nav-amb" aria-hidden="true"></span>
-      <a href="#laptops">Productos</a>
-      <a href="#servicios">Servicios</a>
-      <a href="#testimonios">Testimonios</a>
-      <a href="#equipo">Nosotros</a>
-      <a href="#sedes">Sedes</a>
-      <a href="#mapa">Contacto</a>
-    </nav>
-    <a class="btn btn-secondary" href="https://wa.me/51927313308?text=Hola%20Tingo%20Tech%2C%20les%20escribo%20a%20la%20sede%20Tingo%20Mar%C3%ADa.%20" target="_blank" rel="noopener" aria-label="Chatea con nosotros por WhatsApp, sede Tingo María">
-      <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg><span class="btn-txt">Chatea con nosotros</span></a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="m-menu" aria-label="Abrir menú"><span></span><span></span><span></span></button>
-  </div>
-  <div class="m-menu" id="m-menu"><nav aria-label="Menú móvil"></nav></div>
-</header>
-
-<main>
-  <section class="hero" id="inicio" aria-label="Laptop por dentro">
-    <div class="stage">
-      <canvas id="bg" aria-hidden="true"></canvas>
-      <canvas id="gl" aria-hidden="true"></canvas>
-
-      <div class="chapter ch-0" data-ch="0">
-        <p class="eyebrow">Servicio técnico de laptops y PCs</p>
-        <h1 class="h-display">Tu laptop, como nueva.</h1>
-        <p class="lead">Atendemos tu laptop personal y los equipos de tu empresa: venta de laptops, mantenimiento preventivo y correctivo, instalación de programas y asesoría técnica, con transparencia y puntualidad.</p>
-        <div class="actions">
-          <a class="btn btn-secondary" href="https://wa.me/51927313308?text=Hola%20Tingo%20Tech%2C%20les%20escribo%20a%20la%20sede%20Tingo%20Mar%C3%ADa.%20" target="_blank" rel="noopener" aria-label="Cotizar por WhatsApp con la sede Tingo María"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Cotiza en Tingo María</a>
-          <a class="btn btn-secondary" href="https://wa.me/51986077683?text=Hola%20Tingo%20Tech%2C%20les%20escribo%20a%20la%20sede%20Hu%C3%A1nuco.%20" target="_blank" rel="noopener" aria-label="Cotizar por WhatsApp con la sede Huánuco"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Cotiza en Huánuco</a>
-        </div>
-        <p class="place"><svg class="icon" aria-hidden="true"><use href="#i-ubicacion"/></svg>Tingo María y Huánuco · a domicilio solo en Tingo María</p>
-      </div>
-
-      <div class="chapter ch-1" data-ch="1">
-        <p class="eyebrow">01 — Diagnóstico</p>
-        <h2 class="h-2">Abrimos tu equipo con cuidado.</h2>
-        <p class="lead">Hacemos un diagnóstico minucioso y te recomendamos solo lo que tu equipo necesita para ganar rendimiento.</p>
-        <div class="chips"><span class="chip">Mantenimiento físico</span><span class="chip">Mantenimiento lógico</span><span class="chip">Repotenciamiento</span></div>
-      </div>
-
-      <div class="chapter ch-2" data-ch="2">
-        <p class="eyebrow">02 — Cada componente</p>
-        <h2 class="h-2">Pieza por pieza.</h2>
-        <ol class="parts" id="parts">
-          <li><span class="txt"><span class="t">Pantalla y bisagras</span><span class="d">Cambio de pantalla, reparación de bisagras</span></span><span class="n">01</span></li>
-          <li><span class="txt"><span class="t">Teclado y carcasa</span><span class="d">Limpieza y reemplazo de teclas</span></span><span class="n">02</span></li>
-          <li><span class="txt"><span class="t">Ventilación</span><span class="d">Limpieza de ventiladores y pasta térmica</span></span><span class="n">03</span></li>
-          <li><span class="txt"><span class="t">Placa madre</span><span class="d">Reparación e importación de placas</span></span><span class="n">04</span></li>
-          <li><span class="txt"><span class="t">Memoria RAM y SSD</span><span class="d">Repuestos en stock: HDD, SSD y RAM</span></span><span class="n">05</span></li>
-          <li><span class="txt"><span class="t">Batería y tapa</span><span class="d">Revisión de carga y ajuste de tornillos</span></span><span class="n">06</span></li>
-        </ol>
-      </div>
-
-      <div class="chapter ch-3" data-ch="3">
-        <div class="head">
-          <p class="eyebrow">03 — De vuelta a la vida</p>
-          <h2 class="h-2">Traemos de vuelta los equipos que no encienden.</h2>
-        </div>
-        <div class="stats">
-          <div class="stat"><div class="v">2</div><div class="l">Sedes: Tingo María y Huánuco</div></div>
-          <div class="stat"><div class="v">55</div><div class="l">Fallas comunes que resolvemos</div></div>
-          <div class="stat"><div class="v">100<small>%</small></div><div class="l">Licencias originales</div></div>
-          <div class="stat"><div class="v">110</div><div class="l">Salidas de casa con servicio a domicilio</div></div>
-        </div>
-      </div>
-
-      <div class="hud" aria-hidden="true">
-        <div class="progress"><span class="cur" id="cur">01</span><span class="track"><span class="fill" id="fill"></span></span><span>04</span></div>
-        <div class="readout"><span class="pct" id="pct">Desarmado 000%</span></div>
-      </div>
-      <p class="fallback" id="fallback" hidden>Tu navegador no pudo iniciar la vista 3D. El contenido sigue disponible al bajar.</p>
+  <header class="site-header">
+    <div class="bar">
+      <a class="logo" href="#inicio" aria-label="TingoTech, soluciones informáticas: inicio"><img class="logo-svg"
+          src="/img/logo.svg" width="547" height="165" alt=""></a>
+      <nav class="nav" aria-label="Principal">
+        <span class="nav-spot" aria-hidden="true"></span><span class="nav-amb" aria-hidden="true"></span>
+        <a href="#laptops">Productos</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#testimonios">Testimonios</a>
+        <a href="#equipo">Nosotros</a>
+        <a href="#sedes">Sedes</a>
+        <a href="#mapa">Contacto</a>
+      </nav>
+      <a class="btn btn-secondary"
+        href="https://wa.me/51927313308?text=Hola%20Tingo%20Tech%2C%20les%20escribo%20a%20la%20sede%20Tingo%20Mar%C3%ADa.%20"
+        target="_blank" rel="noopener" aria-label="Chatea con nosotros por WhatsApp, sede Tingo María">
+        <svg class="icon" aria-hidden="true">
+          <use href="#i-whatsapp" />
+        </svg><span class="btn-txt">Chatea con nosotros</span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="m-menu"
+        aria-label="Abrir menú"><span></span><span></span><span></span></button>
     </div>
-  </section>
+    <div class="m-menu" id="m-menu">
+      <nav aria-label="Menú móvil"></nav>
+    </div>
+  </header>
 
-  <section class="sale" id="laptops" aria-labelledby="sale-title">
-    <div class="wrap sale-grid">
-      <div>
-        <p class="eyebrow">Venta de laptops</p>
-        <h2 class="h-2" id="sale-title">¿Buscas una laptop? Te la cotizamos.</h2>
-        <p class="lead">Cuéntanos para qué la necesitas y tu presupuesto. Te recomendamos el equipo que de verdad te conviene y te enviamos la cotización por WhatsApp.</p>
-        <ul class="sale-list">
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Asesoría según tu uso: estudio, oficina, diseño o gaming.</li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Equipos revisados y configurados por nuestros técnicos.</li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Te la entregamos lista para usar, con Windows y antivirus.</li>
-        </ul>
-        <div class="actions">
-          <a class="btn btn-secondary btn-lg" href="https://wa.me/51927313308?text=Hola%20Tingo%20Tech%2C%20quiero%20cotizar%20una%20laptop%20en%20la%20sede%20Tingo%20Mar%C3%ADa.%20La%20necesito%20para%3A%20" target="_blank" rel="noopener" aria-label="Cotizar una laptop por WhatsApp con la sede Tingo María"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Cotiza en Tingo María</a>
-          <a class="btn btn-secondary btn-lg" href="https://wa.me/51986077683?text=Hola%20Tingo%20Tech%2C%20quiero%20cotizar%20una%20laptop%20en%20la%20sede%20Hu%C3%A1nuco.%20La%20necesito%20para%3A%20" target="_blank" rel="noopener" aria-label="Cotizar una laptop por WhatsApp con la sede Huánuco"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Cotiza en Huánuco</a>
+  <main>
+    <section class="hero" id="inicio" aria-label="Laptop por dentro">
+      <div class="stage">
+        <canvas id="bg" aria-hidden="true"></canvas>
+        <canvas id="gl" aria-hidden="true"></canvas>
+
+        <div class="chapter ch-0" data-ch="0">
+          <p class="eyebrow">Servicio técnico de laptops y PCs</p>
+          <h1 class="h-display">Tu laptop, como nueva.</h1>
+          <p class="lead">Atendemos tu laptop personal y los equipos de tu empresa: venta de laptops, mantenimiento
+            preventivo y correctivo, instalación de programas y asesoría técnica, con transparencia y puntualidad.</p>
+          <div class="actions">
+            <a class="btn btn-secondary"
+              href="https://wa.me/51927313308?text=Hola%20Tingo%20Tech%2C%20les%20escribo%20a%20la%20sede%20Tingo%20Mar%C3%ADa.%20"
+              target="_blank" rel="noopener" aria-label="Cotizar por WhatsApp con la sede Tingo María"><svg class="icon"
+                aria-hidden="true">
+                <use href="#i-whatsapp" />
+              </svg>Cotiza en Tingo María</a>
+            <a class="btn btn-secondary"
+              href="https://wa.me/51986077683?text=Hola%20Tingo%20Tech%2C%20les%20escribo%20a%20la%20sede%20Hu%C3%A1nuco.%20"
+              target="_blank" rel="noopener" aria-label="Cotizar por WhatsApp con la sede Huánuco"><svg class="icon"
+                aria-hidden="true">
+                <use href="#i-whatsapp" />
+              </svg>Cotiza en Huánuco</a>
+          </div>
+          <p class="place"><svg class="icon" aria-hidden="true">
+              <use href="#i-ubicacion" />
+            </svg>Tingo María y Huánuco · a domicilio solo en Tingo María</p>
         </div>
-      </div>
-      <div class="sale-visual">
-        <div class="gallery-wrap sale-wrap">
-          <div class="gallery" id="sale-gallery" tabindex="0" aria-label="Laptops a la venta en Tingo Tech">
-            <figure class="shot"><img class="ph" src="/img/venta/asesoria-segun-uso.jpg" alt="Asesoría según tu uso" loading="lazy" decoding="async"><figcaption><span>Asesoría según tu uso</span></figcaption></figure>
-            <figure class="shot"><img class="ph" src="/img/venta/revisados-por-tecnicos.jpg" alt="Revisados por nuestros técnicos" loading="lazy" decoding="async"><figcaption><span>Revisados por nuestros técnicos</span></figcaption></figure>
-            <figure class="shot"><img class="ph" src="/img/venta/listos-con-windows.jpg" alt="Listos con Windows y antivirus" loading="lazy" decoding="async"><figcaption><span>Listos con Windows y antivirus</span></figcaption></figure>
+
+        <div class="chapter ch-1" data-ch="1">
+          <p class="eyebrow">01 — Diagnóstico</p>
+          <h2 class="h-2">Abrimos tu equipo con cuidado.</h2>
+          <p class="lead">Hacemos un diagnóstico minucioso y te recomendamos solo lo que tu equipo necesita para ganar
+            rendimiento.</p>
+          <div class="chips"><span class="chip">Mantenimiento físico</span><span class="chip">Mantenimiento
+              lógico</span><span class="chip">Repotenciamiento</span></div>
+        </div>
+
+        <div class="chapter ch-2" data-ch="2">
+          <p class="eyebrow">02 — Cada componente</p>
+          <h2 class="h-2">Pieza por pieza.</h2>
+          <ol class="parts" id="parts">
+            <li><span class="txt"><span class="t">Pantalla y bisagras</span><span class="d">Cambio de pantalla,
+                  reparación de bisagras</span></span><span class="n">01</span></li>
+            <li><span class="txt"><span class="t">Teclado y carcasa</span><span class="d">Limpieza y reemplazo de
+                  teclas</span></span><span class="n">02</span></li>
+            <li><span class="txt"><span class="t">Ventilación</span><span class="d">Limpieza de ventiladores y pasta
+                  térmica</span></span><span class="n">03</span></li>
+            <li><span class="txt"><span class="t">Placa madre</span><span class="d">Reparación e importación de
+                  placas</span></span><span class="n">04</span></li>
+            <li><span class="txt"><span class="t">Memoria RAM y SSD</span><span class="d">Repuestos en stock: HDD, SSD y
+                  RAM</span></span><span class="n">05</span></li>
+            <li><span class="txt"><span class="t">Batería y tapa</span><span class="d">Revisión de carga y ajuste de
+                  tornillos</span></span><span class="n">06</span></li>
+          </ol>
+        </div>
+
+        <div class="chapter ch-3" data-ch="3">
+          <div class="head">
+            <p class="eyebrow">03 — De vuelta a la vida</p>
+            <h2 class="h-2">Traemos de vuelta los equipos que no encienden.</h2>
+          </div>
+          <div class="stats">
+            <div class="stat">
+              <div class="v">2</div>
+              <div class="l">Sedes: Tingo María y Huánuco</div>
+            </div>
+            <div class="stat">
+              <div class="v">55</div>
+              <div class="l">Fallas comunes que resolvemos</div>
+            </div>
+            <div class="stat">
+              <div class="v">100<small>%</small></div>
+              <div class="l">Licencias originales</div>
+            </div>
+            <div class="stat">
+              <div class="v">110</div>
+              <div class="l">Salidas de casa con servicio a domicilio</div>
+            </div>
           </div>
         </div>
-        <div class="g-ctrl">
-          <button class="g-btn" type="button" id="s-prev" aria-label="Laptop anterior"><svg class="icon" aria-hidden="true"><use href="#i-anterior"/></svg></button>
-          <button class="g-btn" type="button" id="s-next" aria-label="Laptop siguiente"><svg class="icon" aria-hidden="true"><use href="#i-siguiente"/></svg></button>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <section class="after" id="servicios">
-    <div class="wrap">
-      <div class="svc-head">
+        <div class="hud" aria-hidden="true">
+          <div class="progress"><span class="cur" id="cur">01</span><span class="track"><span class="fill"
+                id="fill"></span></span><span>04</span></div>
+          <div class="readout"><span class="pct" id="pct">Desarmado 000%</span></div>
+        </div>
+        <p class="fallback" id="fallback" hidden>Tu navegador no pudo iniciar la vista 3D. El contenido sigue disponible
+          al bajar.</p>
+      </div>
+    </section>
+
+    <section class="sale" id="laptops" aria-labelledby="sale-title">
+      <div class="wrap sale-grid">
         <div>
-          <p class="eyebrow">Nuestros servicios</p>
-          <h2 class="h-2">Soluciones para tu laptop o PC, en tienda o en tu casa.</h2>
+          <p class="eyebrow">Venta de laptops</p>
+          <h2 class="h-2" id="sale-title">¿Buscas una laptop? Te la cotizamos.</h2>
+          <p class="lead">Cuéntanos para qué la necesitas y tu presupuesto. Te recomendamos el equipo que de verdad te
+            conviene y te enviamos la cotización por WhatsApp.</p>
+          <ul class="sale-list">
+            <li><svg class="icon" aria-hidden="true">
+                <use href="#i-check" />
+              </svg> Asesoría según tu uso: estudio, oficina, diseño o gaming.</li>
+            <li><svg class="icon" aria-hidden="true">
+                <use href="#i-check" />
+              </svg> Equipos revisados y configurados por nuestros técnicos.</li>
+            <li><svg class="icon" aria-hidden="true">
+                <use href="#i-check" />
+              </svg> Te la entregamos lista para usar, con Windows y antivirus.</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn-secondary btn-lg"
+              href="https://wa.me/51927313308?text=Hola%20Tingo%20Tech%2C%20quiero%20cotizar%20una%20laptop%20en%20la%20sede%20Tingo%20Mar%C3%ADa.%20La%20necesito%20para%3A%20"
+              target="_blank" rel="noopener" aria-label="Cotizar una laptop por WhatsApp con la sede Tingo María"><svg
+                class="icon" aria-hidden="true">
+                <use href="#i-whatsapp" />
+              </svg>Cotiza en Tingo María</a>
+            <a class="btn btn-secondary btn-lg"
+              href="https://wa.me/51986077683?text=Hola%20Tingo%20Tech%2C%20quiero%20cotizar%20una%20laptop%20en%20la%20sede%20Hu%C3%A1nuco.%20La%20necesito%20para%3A%20"
+              target="_blank" rel="noopener" aria-label="Cotizar una laptop por WhatsApp con la sede Huánuco"><svg
+                class="icon" aria-hidden="true">
+                <use href="#i-whatsapp" />
+              </svg>Cotiza en Huánuco</a>
+          </div>
         </div>
-        <a class="b2b" href="https://wa.me/51986077683?text=Hola%20Tingo%20Tech%2C%20les%20escribo%20a%20la%20sede%20Hu%C3%A1nuco.%20Quiero%20informaci%C3%B3n%20para%20mi%20empresa.%20" target="_blank" rel="noopener" aria-label="B2B Empresarial: escribir por WhatsApp a la sede Huánuco">
-          <span class="b2b-ico"><svg class="icon" aria-hidden="true"><use href="#i-maletin"/></svg></span>
-          <div class="b2b-txt"><p class="b2b-t">B2B Empresarial</p><p class="b2b-d">Atención especializada para negocios, instituciones y organizaciones.</p></div>
-          <img class="b2b-bld" src="/img/b2b-empresarial.png" alt="" aria-hidden="true">
-        </a>
+        <div class="sale-visual">
+          <div class="gallery-wrap sale-wrap">
+            <div class="gallery" id="sale-gallery" tabindex="0" aria-label="Laptops a la venta en Tingo Tech">
+              <figure class="shot"><img class="ph" src="/img/venta/asesoria-segun-uso.jpg" alt="Asesoría según tu uso"
+                  loading="lazy" decoding="async">
+                <figcaption><span>Asesoría según tu uso</span></figcaption>
+              </figure>
+              <figure class="shot"><img class="ph" src="/img/venta/revisados-por-tecnicos.jpg"
+                  alt="Revisados por nuestros técnicos" loading="lazy" decoding="async">
+                <figcaption><span>Revisados por nuestros técnicos</span></figcaption>
+              </figure>
+              <figure class="shot"><img class="ph" src="/img/venta/listos-con-windows.jpg"
+                  alt="Listos con Windows y antivirus" loading="lazy" decoding="async">
+                <figcaption><span>Listos con Windows y antivirus</span></figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="g-ctrl">
+            <button class="g-btn" type="button" id="s-prev" aria-label="Laptop anterior"><svg class="icon"
+                aria-hidden="true">
+                <use href="#i-anterior" />
+              </svg></button>
+            <button class="g-btn" type="button" id="s-next" aria-label="Laptop siguiente"><svg class="icon"
+                aria-hidden="true">
+                <use href="#i-siguiente" />
+              </svg></button>
+          </div>
+        </div>
       </div>
-      <div class="services">
-        <article class="svc"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-laptop"/></svg></span><h3>Suministro de equipos</h3><p>Laptops, PCs y accesorios según tus necesidades o las de tu empresa.</p></article>
-        <article class="svc"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-escudo"/></svg></span><h3>Licencias de software</h3><p>Microsoft Office, Windows, ESET NOD32 y más, con licencias originales.</p></article>
-        <article class="svc"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-soporte"/></svg></span><h3>Soporte y mantenimiento</h3><p>Atención preventiva y correctiva, presencial o remota, con tiempos de respuesta definidos.</p></article>
-        <article class="svc"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-barras"/></svg></span><h3>Optimización de infraestructura</h3><p>Mejora del rendimiento, seguridad y gestión de tus equipos.</p></article>
-        <article class="svc"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-equipo"/></svg></span><h3>Asesoría y gestión TI</h3><p>Te ayudamos a planificar, implementar y mantener soluciones tecnológicas.</p></article>
-        <article class="svc svc-has-tag"><span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-casa"/></svg></span><span class="svc-tag"><svg class="icon" aria-hidden="true"><use href="#i-ubicacion"/></svg>Solo Tingo María</span><h3>A domicilio</h3><p>Evaluamos y diagnosticamos tu computadora sin que salgas de casa u oficina.</p></article>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="sec sec-light" id="testimonios">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><p class="eyebrow">Testimonios</p><h2 class="h-2">Lo que dicen<br>nuestros clientes.</h2></div>
-        <p class="lead">Reseñas de personas y empresas que confiaron su equipo a TingoTech.</p>
+    <section class="after" id="servicios">
+      <div class="wrap">
+        <div class="svc-head">
+          <div>
+            <p class="eyebrow">Nuestros servicios</p>
+            <h2 class="h-2">Soluciones para tu laptop o PC, en tienda o en tu casa.</h2>
+          </div>
+          <a class="b2b"
+            href="https://wa.me/51986077683?text=Hola%20Tingo%20Tech%2C%20les%20escribo%20a%20la%20sede%20Hu%C3%A1nuco.%20Quiero%20informaci%C3%B3n%20para%20mi%20empresa.%20"
+            target="_blank" rel="noopener" aria-label="B2B Empresarial: escribir por WhatsApp a la sede Huánuco">
+            <span class="b2b-ico"><svg class="icon" aria-hidden="true">
+                <use href="#i-maletin" />
+              </svg></span>
+            <div class="b2b-txt">
+              <p class="b2b-t">B2B Empresarial</p>
+              <p class="b2b-d">Atención especializada para negocios, instituciones y organizaciones.</p>
+            </div>
+            <img class="b2b-bld" src="/img/b2b-empresarial.png" alt="" aria-hidden="true">
+          </a>
+        </div>
+        <div class="services">
+          <article class="svc"><span class="ico"><svg class="icon" aria-hidden="true">
+                <use href="#i-laptop" />
+              </svg></span>
+            <h3>Suministro de equipos</h3>
+            <p>Laptops, PCs y accesorios según tus necesidades o las de tu empresa.</p>
+          </article>
+          <article class="svc"><span class="ico"><svg class="icon" aria-hidden="true">
+                <use href="#i-escudo" />
+              </svg></span>
+            <h3>Licencias de software</h3>
+            <p>Microsoft Office, Windows, ESET NOD32 y más, con licencias originales.</p>
+          </article>
+          <article class="svc"><span class="ico"><svg class="icon" aria-hidden="true">
+                <use href="#i-soporte" />
+              </svg></span>
+            <h3>Soporte y mantenimiento</h3>
+            <p>Atención preventiva y correctiva, presencial o remota, con tiempos de respuesta definidos.</p>
+          </article>
+          <article class="svc"><span class="ico"><svg class="icon" aria-hidden="true">
+                <use href="#i-barras" />
+              </svg></span>
+            <h3>Optimización de infraestructura</h3>
+            <p>Mejora del rendimiento, seguridad y gestión de tus equipos.</p>
+          </article>
+          <article class="svc"><span class="ico"><svg class="icon" aria-hidden="true">
+                <use href="#i-equipo" />
+              </svg></span>
+            <h3>Asesoría y gestión TI</h3>
+            <p>Te ayudamos a planificar, implementar y mantener soluciones tecnológicas.</p>
+          </article>
+          <article class="svc svc-has-tag"><span class="ico"><svg class="icon" aria-hidden="true">
+                <use href="#i-casa" />
+              </svg></span><span class="svc-tag"><svg class="icon" aria-hidden="true">
+                <use href="#i-ubicacion" />
+              </svg>Solo Tingo María</span>
+            <h3>A domicilio</h3>
+            <p>Evaluamos y diagnosticamos tu computadora sin que salgas de casa u oficina.</p>
+          </article>
+        </div>
       </div>
-      <div class="quotes">
+    </section>
+
+    <section class="sec sec-light" id="testimonios">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Testimonios</p>
+            <h2 class="h-2">Lo que dicen<br>nuestros clientes.</h2>
+          </div>
+          <p class="lead">Reseñas de personas y empresas que confiaron su equipo a TingoTech.</p>
+        </div>
+        <div class="quotes">
           <figure class="quote">
-            <blockquote>Muy buena atención 10 de 10 puedes dejar tu maquina con confianza y puntualidad en la entrega</blockquote>
-            <footer><span class="avatar" aria-hidden="true"></span><span><span class="who">Kim Santos Espinoza</span><br><span class="meta">5 estrellas</span></span></footer>
+            <blockquote>Muy buena atención 10 de 10 puedes dejar tu maquina con confianza y puntualidad en la entrega
+            </blockquote>
+            <footer>
+              <!-- <span class="avatar" aria-hidden="true"></span> -->
+              <span>
+                <span class="who">Kim Santos
+                  Espinoza</span><br><span class="meta">5 estrellas</span>
+                </span>
+              </footer>
           </figure>
           <figure class="quote">
-            <blockquote>Muy profesionales en la atención, trabajo eficaz resolviendo problemas de los equipos y aclarando dudas de manera inmediata. Recomendado al 100%</blockquote>
-            <footer><span class="avatar" aria-hidden="true"></span><span><span class="who">Martha Salva</span><br><span class="meta">5 estrellas</span></span></footer>
+            <blockquote>Muy profesionales en la atención, trabajo eficaz resolviendo problemas de los equipos y
+              aclarando dudas de manera inmediata. Recomendado al 100%</blockquote>
+            <footer>
+              <!-- <span class="avatar" aria-hidden="true"></span> -->
+              <span>
+                <span class="who">Martha Salva</span><br><span class="meta">5 estrellas</span>
+              </span>
+            </footer>
           </figure>
           <figure class="quote">
-            <blockquote>Buena atención, servicio técnico eficaz, atención a domicilio y otras atenciones más que este grupo de profesionales te ofrecen</blockquote>
-            <footer><span class="avatar" aria-hidden="true"></span><span><span class="who">Doris Lopez Navarro</span><br><span class="meta">5 estrellas</span></span></footer>
+            <blockquote>Buena atención, servicio técnico eficaz, atención a domicilio y otras atenciones más que este
+              grupo de profesionales te ofrecen</blockquote>
+            <footer>
+              <!-- <span class="avatar" aria-hidden="true"></span> -->
+              <span><span class="who">Doris Lopez
+                  Navarro</span><br><span class="meta">5 estrellas</span></span>
+            </footer>
           </figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec sec-dark" id="trabajos">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><p class="eyebrow">Nuestros trabajos</p><h2 class="h-2">Equipos que volvieron a funcionar.</h2></div>
-        <div class="g-ctrl">
-          <button class="g-btn" type="button" id="g-prev" aria-label="Trabajos anteriores"><svg class="icon" aria-hidden="true"><use href="#i-anterior"/></svg></button>
-          <button class="g-btn" type="button" id="g-next" aria-label="Más trabajos"><svg class="icon" aria-hidden="true"><use href="#i-siguiente"/></svg></button>
         </div>
       </div>
-    </div>
-    <div class="gallery-wrap">
-      <div class="gallery" id="gallery" tabindex="0" aria-label="Galería de trabajos">
-          <figure class="shot"><img class="ph" src="/img/trabajos/laptop-asus.jpg" alt="Reparación de laptop ASUS" loading="lazy" decoding="async"><figcaption><span>Reparación de laptop ASUS</span><b>01</b></figcaption></figure>
-          <figure class="shot"><img class="ph" src="/img/trabajos/laptop-lenovo.jpg" alt="Mantenimiento interno de laptop Lenovo" loading="lazy" decoding="async"><figcaption><span>Mantenimiento interno de laptop Lenovo</span><b>02</b></figcaption></figure>
-          <figure class="shot"><img class="ph" src="/img/trabajos/pc-amd-ryzen.jpg" alt="Armado de PC con AMD Ryzen" loading="lazy" decoding="async"><figcaption><span>Armado de PC con AMD Ryzen</span><b>03</b></figcaption></figure>
-          <figure class="shot"><img class="ph" src="/img/trabajos/pc-placa-asus.jpg" alt="PC ensamblada con placa ASUS" loading="lazy" decoding="async"><figcaption><span>PC ensamblada con placa ASUS</span><b>04</b></figcaption></figure>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <div class="brands" aria-label="Marcas con las que trabajamos">
-    <div class="marquee"><ul><li>AMD</li><li>Intel</li><li>HP</li><li>Sony</li><li>Kaspersky</li><li>ESET</li><li>Lenovo</li><li>Dell</li><li>ASUS</li><li>Acer</li><li>Microsoft</li><li>Samsung</li><li>Kingston</li><li>Western Digital</li></ul><ul aria-hidden="true"><li>AMD</li><li>Intel</li><li>HP</li><li>Sony</li><li>Kaspersky</li><li>ESET</li><li>Lenovo</li><li>Dell</li><li>ASUS</li><li>Acer</li><li>Microsoft</li><li>Samsung</li><li>Kingston</li><li>Western Digital</li></ul></div>
-  </div>
-
-  <section class="sec sec-light" id="equipo">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><p class="eyebrow">Nuestro equipo</p><h2 class="h-2">Las personas detrás de cada reparación.</h2></div>
-      </div>
-      <div class="team">
-        <figure class="member"><img class="ph" src="/img/equipo/kevin-espinoza.jpg" alt="Kevin Espinoza" loading="lazy" decoding="async"><figcaption><h3>Kevin Espinoza</h3><p>Co-fundador y Gerente General</p><blockquote>Nuestro compromiso es ofrecer un servicio confiable, transparente y puntual.</blockquote></figcaption></figure>
-        <figure class="member"><img class="ph" src="/img/equipo/david-juancho.jpg" alt="David Juancho" loading="lazy" decoding="async"><figcaption><h3>David Juancho</h3><p>Co-fundador y Gerente de Operaciones</p><blockquote>Cada diagnóstico se hace con rigor técnico y cada solución, con garantía.</blockquote></figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec sec-dark" id="empresas">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><p class="eyebrow">Entidades que nos respaldan</p><h2 class="h-2">Empresas que confían en nosotros.</h2></div>
-      </div>
-      <div class="partners">
-        <div class="partner"><img src="/img/entidades/diconta.webp" width="200" height="200" alt="Estudio Contable DICONTA"></div>
-        <div class="partner"><img src="/img/entidades/unas.webp" width="183" height="200" alt="Universidad Nacional Agraria de la Selva (UNAS)"></div>
-        <div class="partner"><img class="wide" src="/img/entidades/pwt.webp" width="488" height="120" alt="PWT"></div>
-        <!-- REEMPLAZAR: cambia este div por <img src="..." alt="Nombre de la entidad"> -->
-        <div class="partner"><div class="partner-ph" role="img" aria-label="Logo pendiente 4"><svg class="icon" aria-hidden="true"><use href="#i-edificio"/></svg><span>Logo 4</span></div></div>
-        <!-- REEMPLAZAR: cambia este div por <img src="..." alt="Nombre de la entidad"> -->
-        <div class="partner"><div class="partner-ph" role="img" aria-label="Logo pendiente 5"><svg class="icon" aria-hidden="true"><use href="#i-edificio"/></svg><span>Logo 5</span></div></div>
-        <!-- REEMPLAZAR: cambia este div por <img src="..." alt="Nombre de la entidad"> -->
-        <div class="partner"><div class="partner-ph" role="img" aria-label="Logo pendiente 6"><svg class="icon" aria-hidden="true"><use href="#i-edificio"/></svg><span>Logo 6</span></div></div>
-        <!-- REEMPLAZAR: cambia este div por <img src="..." alt="Nombre de la entidad"> -->
-        <div class="partner"><div class="partner-ph" role="img" aria-label="Logo pendiente 7"><svg class="icon" aria-hidden="true"><use href="#i-edificio"/></svg><span>Logo 7</span></div></div>
-        <!-- REEMPLAZAR: cambia este div por <img src="..." alt="Nombre de la entidad"> -->
-        <div class="partner"><div class="partner-ph" role="img" aria-label="Logo pendiente 8"><svg class="icon" aria-hidden="true"><use href="#i-edificio"/></svg><span>Logo 8</span></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec sec-light" id="sedes">
-    <div class="wrap">
-      <div class="sec-head">
-        <div><p class="eyebrow">Nuestras sedes</p><h2 class="h-2">Elige la sede más cercana.</h2></div>
-        <p class="lead">Escríbenos directo por WhatsApp a la sede que prefieras o encuéntranos en el mapa.</p>
-      </div>
-      <div class="locs" id="mapa">
-      <article class="loc">
-        <div class="loc-body">
-          <p class="loc-kicker">Sede</p>
-          <h3>Tingo María</h3>
-          <p class="loc-addr"><svg class="icon" aria-hidden="true"><use href="#i-ubicacion"/></svg><span>Av. Arenales Mz. G Lt. 24, Brisas del Huallaga, Tingo María</span></p>
-          <p class="loc-addr loc-hours"><svg class="icon" aria-hidden="true"><use href="#i-reloj"/></svg><span><!-- REEMPLAZAR: horario real -->Lun a sáb · 9:00 a. m. – 7:00 p. m.</span></p>
+    <section class="sec sec-dark" id="trabajos">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Nuestros trabajos</p>
+            <h2 class="h-2">Equipos que volvieron a funcionar.</h2>
+          </div>
+          <div class="g-ctrl">
+            <button class="g-btn" type="button" id="g-prev" aria-label="Trabajos anteriores"><svg class="icon"
+                aria-hidden="true">
+                <use href="#i-anterior" />
+              </svg></button>
+            <button class="g-btn" type="button" id="g-next" aria-label="Más trabajos"><svg class="icon"
+                aria-hidden="true">
+                <use href="#i-siguiente" />
+              </svg></button>
+          </div>
         </div>
-        <!-- REEMPLAZAR: cambia "Tingo María, Huánuco, Perú" por la dirección real en los dos enlaces de abajo -->
-        <a class="loc-map loc-map-place" href="https://maps.app.goo.gl/sfoTVEnUy2NkMSiA9" target="_blank" rel="noopener" aria-label="Abrir la sede Tingo María en Google Maps">
-          <iframe src="https://maps.google.com/maps?q=Tingo+Tech+%7C+Servicio+T%C3%A9cnico+de+Laptops+y+PCs%2C+Av.+Arenales%2C+Tingo+Mar%C3%ADa&amp;ll=-9.3102584,-76.0033886&amp;t=m&amp;z=17&amp;hl=es&amp;ie=UTF8&amp;iwloc=&amp;output=embed" title="Mapa de la sede Tingo María" loading="lazy" tabindex="-1" referrerpolicy="no-referrer-when-downgrade"></iframe>
-        </a>
-      </article>
-      <article class="loc loc-soon">
-        <div class="loc-body">
-          <p class="loc-kicker">Sede</p>
-          <h3>Huánuco</h3>
-          <p class="loc-addr"><svg class="icon" aria-hidden="true"><use href="#i-ubicacion"/></svg><span><!-- REEMPLAZAR: dirección real de la sede Huánuco -->Dirección de la sede, Huánuco, Perú</span></p>
-          <p class="loc-addr loc-hours"><svg class="icon" aria-hidden="true"><use href="#i-reloj"/></svg><span><!-- REEMPLAZAR: horario real -->Lun a sáb · 9:00 a. m. – 7:00 p. m.</span></p>
-          <p class="loc-addr loc-remote"><svg class="icon" aria-hidden="true"><use href="#i-telefono"/></svg><span>Atendemos por llamada, WhatsApp y online mientras abrimos la tienda física.</span></p>
-        </div>
-        <!-- REEMPLAZAR: cambia "Huánuco, Perú" por la dirección real en el mapa de abajo (y vuelve el div a enlace cuando abra la tienda) -->
-        <div class="loc-map loc-map-static" role="img" aria-label="Mapa de Huánuco: tienda física próximamente">
-          <span class="map-flag" aria-hidden="true"><span class="mf-cloth">Próximamente</span></span>
-          <iframe src="https://maps.google.com/maps?q=Hu%C3%A1nuco%2C+Per%C3%BA&amp;t=m&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed" title="Mapa de la sede Huánuco" loading="lazy" tabindex="-1" referrerpolicy="no-referrer-when-downgrade"></iframe>
-        </div>
-      </article>
       </div>
-    </div>
-  </section>
-</main>
+      <div class="gallery-wrap">
+        <div class="gallery" id="gallery" tabindex="0" aria-label="Galería de trabajos">
+          <figure class="shot"><img class="ph" src="/img/trabajos/laptop-asus.jpg" alt="Reparación de laptop ASUS"
+              loading="lazy" decoding="async">
+            <figcaption><span>Reparación de laptop ASUS</span><b>01</b></figcaption>
+          </figure>
+          <figure class="shot"><img class="ph" src="/img/trabajos/laptop-lenovo.jpg"
+              alt="Mantenimiento interno de laptop Lenovo" loading="lazy" decoding="async">
+            <figcaption><span>Mantenimiento interno de laptop Lenovo</span><b>02</b></figcaption>
+          </figure>
+          <figure class="shot"><img class="ph" src="/img/trabajos/pc-amd-ryzen.jpg" alt="Armado de PC con AMD Ryzen"
+              loading="lazy" decoding="async">
+            <figcaption><span>Armado de PC con AMD Ryzen</span><b>03</b></figcaption>
+          </figure>
+          <figure class="shot"><img class="ph" src="/img/trabajos/pc-placa-asus.jpg" alt="PC ensamblada con placa ASUS"
+              loading="lazy" decoding="async">
+            <figcaption><span>PC ensamblada con placa ASUS</span><b>04</b></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
 
-<footer class="site-footer" id="contacto">
-  <div class="wrap">
-    <div class="f-grid">
-      <div class="f-brand">
-        <a class="logo" href="#inicio" aria-label="TingoTech, inicio"><img class="logo-svg" src="/img/logo.svg" width="547" height="165" alt=""></a>
-        <p>Servicio técnico de laptops y PCs. Mantenimiento preventivo y correctivo.</p>
-        <a class="f-mail" href="mailto:hola@tingotech.net"><svg class="icon" aria-hidden="true"><use href="#i-correo"/></svg>hola@tingotech.net</a>
-      </div>
-      <div>
-        <h3 class="f-title">Tingo María</h3>
-        <ul class="f-list">
-          <li><svg class="icon" aria-hidden="true"><use href="#i-ubicacion"/></svg><span class="f-city">Tingo María</span></li>
-          <li><a href="https://wa.me/51927313308" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a la sede Tingo María: +51 927 313 308">+51 927 313 308</a></li>
+    <div class="brands" aria-label="Marcas con las que trabajamos">
+      <div class="marquee">
+        <ul>
+          <li>AMD</li>
+          <li>Intel</li>
+          <li>HP</li>
+          <li>Sony</li>
+          <li>Kaspersky</li>
+          <li>ESET</li>
+          <li>Lenovo</li>
+          <li>Dell</li>
+          <li>ASUS</li>
+          <li>Acer</li>
+          <li>Microsoft</li>
+          <li>Samsung</li>
+          <li>Kingston</li>
+          <li>Western Digital</li>
+        </ul>
+        <ul aria-hidden="true">
+          <li>AMD</li>
+          <li>Intel</li>
+          <li>HP</li>
+          <li>Sony</li>
+          <li>Kaspersky</li>
+          <li>ESET</li>
+          <li>Lenovo</li>
+          <li>Dell</li>
+          <li>ASUS</li>
+          <li>Acer</li>
+          <li>Microsoft</li>
+          <li>Samsung</li>
+          <li>Kingston</li>
+          <li>Western Digital</li>
         </ul>
       </div>
-      <div>
-        <h3 class="f-title">Huánuco</h3>
-        <ul class="f-list">
-          <li><svg class="icon" aria-hidden="true"><use href="#i-ubicacion"/></svg><span class="f-city">Huánuco</span></li>
-          <li><a href="https://wa.me/51986077683" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a la sede Huánuco: +51 986 077 683">+51 986 077 683</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3 class="f-title">Redes sociales</h3>
-        <div class="social">
-          <a href="https://www.facebook.com/tingotech" target="_blank" rel="noopener" aria-label="Facebook"><svg class="icon" aria-hidden="true"><use href="#i-facebook"/></svg></a>
-          <a href="https://www.instagram.com/tingotech/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a>
-          <a href="https://wa.me/51927313308?text=Hola%20Tingo%20Tech%2C%20les%20escribo%20a%20la%20sede%20Tingo%20Mar%C3%ADa.%20" target="_blank" rel="noopener" aria-label="WhatsApp, sede Tingo María"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
+    </div>
+
+    <section class="sec sec-light" id="equipo">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Nuestro equipo</p>
+            <h2 class="h-2">Las personas detrás de cada reparación.</h2>
+          </div>
+        </div>
+        <div class="team">
+          <figure class="member"><img class="ph" src="/img/equipo/kevin-espinoza.jpg" alt="Kevin Espinoza"
+              loading="lazy" decoding="async">
+            <figcaption>
+              <h3>Kevin Espinoza</h3>
+              <p>Co-fundador y Gerente General</p>
+              <blockquote>Nuestro compromiso es ofrecer un servicio confiable, transparente y puntual.</blockquote>
+            </figcaption>
+          </figure>
+          <figure class="member"><img class="ph" src="/img/equipo/david-juancho-color.jpeg" alt="David Juancho"
+              loading="lazy" decoding="async">
+            <figcaption>
+              <h3>David Juancho</h3>
+              <p>Co-fundador y Gerente de Operaciones</p>
+              <blockquote>Cada diagnóstico se hace con rigor técnico y cada solución, con garantía.</blockquote>
+            </figcaption>
+          </figure>
         </div>
       </div>
-    </div>
-    <div class="f-bottom">
-      <span>© 2026 TingoTech. Todos los derechos reservados.</span>
-      <span class="status"><i aria-hidden="true"></i>Atendiendo en Tingo María y Huánuco</span>
-    </div>
-  </div>
-</footer>
+    </section>
 
-<script src="/js/main.js"></script>
-<script type="module" src="/js/laptop3d/main.js"></script>
+    <section class="sec sec-dark" id="empresas">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Entidades que nos respaldan</p>
+            <h2 class="h-2">Empresas que confían en nosotros.</h2>
+          </div>
+        </div>
+        <div class="partners">
+          <div class="partner"><img src="/img/entidades/diconta.webp" width="200" height="200"
+              alt="Estudio Contable DICONTA"></div>
+          <div class="partner"><img src="/img/entidades/unas.webp" width="183" height="200"
+              alt="Universidad Nacional Agraria de la Selva (UNAS)"></div>
+          <div class="partner"><img class="wide" src="/img/entidades/pwt.webp" width="488" height="120" alt="PWT"></div>
+
+          <div class="partner"><img src="/img/entidades/casa-maestro.webp" width="200" height="200" alt="Casa Maestro">
+          </div>
+          <div class="partner"><img src="/img/entidades/sarcos.webp" width="183" height="200" alt="Sarcos"></div>
+
+          <div class="partner"><img src="/img/entidades/tech-gronomy.webp" width="200" height="200" alt="Tech Gronomy">
+          </div>
+          <div class="partner"><img src="/img/entidades/yos-gas.webp" width="200" height="200" alt="YOS Gas"></div>
+          <div class="partner"><img src="/img/entidades/trucksolution.webp" width="183" height="200"
+              alt="Truck Solution"></div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec-light" id="sedes">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Nuestras sedes</p>
+            <h2 class="h-2">Elige la sede más cercana.</h2>
+          </div>
+          <p class="lead">Escríbenos directo por WhatsApp a la sede que prefieras o encuéntranos en el mapa.</p>
+        </div>
+        <div class="locs" id="mapa">
+          <article class="loc">
+            <div class="loc-body">
+              <p class="loc-kicker">Sede</p>
+              <h3>Tingo María</h3>
+              <p class="loc-addr"><svg class="icon" aria-hidden="true">
+                  <use href="#i-ubicacion" />
+                </svg><span>Av. Arenales Mz. G Lt. 24, Brisas del Huallaga, Tingo María</span></p>
+              <p class="loc-addr loc-hours"><svg class="icon" aria-hidden="true">
+                  <use href="#i-reloj" />
+                </svg><span><!-- REEMPLAZAR: horario real -->Lun a sáb · 9:00 a. m. – 7:00 p. m.</span></p>
+            </div>
+            <!-- REEMPLAZAR: cambia "Tingo María, Huánuco, Perú" por la dirección real en los dos enlaces de abajo -->
+            <a class="loc-map loc-map-place" href="https://maps.app.goo.gl/sfoTVEnUy2NkMSiA9" target="_blank"
+              rel="noopener" aria-label="Abrir la sede Tingo María en Google Maps">
+              <iframe
+                src="https://maps.google.com/maps?q=Tingo+Tech+%7C+Servicio+T%C3%A9cnico+de+Laptops+y+PCs%2C+Av.+Arenales%2C+Tingo+Mar%C3%ADa&amp;ll=-9.3102584,-76.0033886&amp;t=m&amp;z=17&amp;hl=es&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+                title="Mapa de la sede Tingo María" loading="lazy" tabindex="-1"
+                referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </a>
+          </article>
+          <article class="loc loc-soon">
+            <div class="loc-body">
+              <p class="loc-kicker">Sede</p>
+              <h3>Huánuco</h3>
+              <p class="loc-addr"><svg class="icon" aria-hidden="true">
+                  <use href="#i-ubicacion" />
+                </svg><span><!-- REEMPLAZAR: dirección real de la sede Huánuco -->Dirección de la sede, Huánuco,
+                  Perú</span></p>
+              <p class="loc-addr loc-hours"><svg class="icon" aria-hidden="true">
+                  <use href="#i-reloj" />
+                </svg><span><!-- REEMPLAZAR: horario real -->Lun a sáb · 9:00 a. m. – 7:00 p. m.</span></p>
+              <p class="loc-addr loc-remote"><svg class="icon" aria-hidden="true">
+                  <use href="#i-telefono" />
+                </svg><span>Atendemos por llamada, WhatsApp y online mientras abrimos la tienda física.</span></p>
+            </div>
+            <!-- REEMPLAZAR: cambia "Huánuco, Perú" por la dirección real en el mapa de abajo (y vuelve el div a enlace cuando abra la tienda) -->
+            <div class="loc-map loc-map-static" role="img" aria-label="Mapa de Huánuco: tienda física próximamente">
+              <span class="map-flag" aria-hidden="true"><span class="mf-cloth">Próximamente</span></span>
+              <iframe
+                src="https://maps.google.com/maps?q=Hu%C3%A1nuco%2C+Per%C3%BA&amp;t=m&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+                title="Mapa de la sede Huánuco" loading="lazy" tabindex="-1"
+                referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contacto">
+    <div class="wrap">
+      <div class="f-grid">
+        <div class="f-brand">
+          <a class="logo" href="#inicio" aria-label="TingoTech, inicio"><img class="logo-svg" src="/img/logo.svg"
+              width="547" height="165" alt=""></a>
+          <p>Servicio técnico de laptops y PCs. Mantenimiento preventivo y correctivo.</p>
+          <a class="f-mail" href="mailto:hola@tingotech.net"><svg class="icon" aria-hidden="true">
+              <use href="#i-correo" />
+            </svg>hola@tingotech.net</a>
+        </div>
+        <div>
+          <h3 class="f-title">Tingo María</h3>
+          <ul class="f-list">
+            <li><svg class="icon" aria-hidden="true">
+                <use href="#i-ubicacion" />
+              </svg><span class="f-city">Tingo María</span></li>
+            <li><a href="https://wa.me/51927313308" target="_blank" rel="noopener"
+                aria-label="Escribir por WhatsApp a la sede Tingo María: +51 927 313 308">+51 927 313 308</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="f-title">Huánuco</h3>
+          <ul class="f-list">
+            <li><svg class="icon" aria-hidden="true">
+                <use href="#i-ubicacion" />
+              </svg><span class="f-city">Huánuco</span></li>
+            <li><a href="https://wa.me/51986077683" target="_blank" rel="noopener"
+                aria-label="Escribir por WhatsApp a la sede Huánuco: +51 986 077 683">+51 986 077 683</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="f-title">Redes sociales</h3>
+          <div class="social">
+            <a href="https://www.facebook.com/tingotech" target="_blank" rel="noopener" aria-label="Facebook"><svg
+                class="icon" aria-hidden="true">
+                <use href="#i-facebook" />
+              </svg></a>
+            <a href="https://www.instagram.com/tingotech/" target="_blank" rel="noopener" aria-label="Instagram"><svg
+                class="icon" aria-hidden="true">
+                <use href="#i-instagram" />
+              </svg></a>
+            <a href="https://wa.me/51927313308?text=Hola%20Tingo%20Tech%2C%20les%20escribo%20a%20la%20sede%20Tingo%20Mar%C3%ADa.%20"
+              target="_blank" rel="noopener" aria-label="WhatsApp, sede Tingo María"><svg class="icon"
+                aria-hidden="true">
+                <use href="#i-whatsapp" />
+              </svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="f-bottom">
+        <span>© 2026 TingoTech. Todos los derechos reservados.</span>
+        <span class="status"><i aria-hidden="true"></i>Atendiendo en Tingo María y Huánuco</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js"></script>
+  <script type="module" src="/js/laptop3d/main.js"></script>
 </body>
+
 </html>
